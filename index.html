@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tha Pizza Point & Cake Bakery</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-red: #D32F2F;
+            --dark-red: #9A0007;
+            --accent-gold: #FFD700;
+            --dark-bg: #1a1a1a;
+            --light-bg: #f9f9f9;
+            --text-dark: #333;
+            --text-light: #fff;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- UTILITY CLASSES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--dark-bg);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-red);
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-red);
+            color: white;
+            box-shadow: 0 4px 15px rgba(211, 47, 47, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-red);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary-red);
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-red);
+        }
+
+        .logo i { font-size: 2rem; }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--primary-red); }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .call-btn { background-color: #0d6efd; }
+        .wa-btn { background-color: #25D366; }
+        .icon-btn:hover { transform: scale(1.1); }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .hero-details {
+            margin-bottom: 30px;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .hero-details span {
+            margin: 0 10px;
+            display: inline-block;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        /* --- HIGHLIGHT STRIP --- */
+        .highlights {
+            background-color: var(--primary-red);
+            color: white;
+            padding: 30px 0;
+            margin-top: -5px;
+        }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .highlight-item i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--accent-gold);
+        }
+
+        .highlight-item h4 { font-size: 1rem; font-weight: 500; }
+
+        /* --- MENU SECTION --- */
+        #menu { background-color: #f4f4f4; }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 1px solid var(--primary-red);
+            color: var(--primary-red);
+            background: transparent;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-red);
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .product-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .product-info { padding: 20px; }
+
+        .product-category {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            margin: 5px 0;
+            color: var(--dark-bg);
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+            height: 40px; /* Limit height for consistency */
+            overflow: hidden;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-red);
+        }
+
+        .order-btn-sm {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .order-btn-sm:hover {
+            background-color: var(--primary-red);
+        }
+
+        /* --- DELIVERY INFO --- */
+        #delivery-info {
+            background-color: white;
+            border-top: 5px solid var(--accent-gold);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .info-card h3 {
+            color: var(--primary-red);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .info-card p { font-size: 1.1rem; color: #555; }
+        .info-card small { color: #888; display: block; margin-top: 5px; }
+
+        /* --- ABOUT & REVIEWS --- */
+        #about {
+            background-color: var(--dark-bg);
+            color: white;
+            text-align: center;
+        }
+        
+        #about .section-title { color: white; }
+        #about p { max-width: 800px; margin: 0 auto; font-size: 1.1rem; opacity: 0.8; }
+
+        .review-slider {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+            scroll-snap-type: x mandatory;
+        }
+        
+        .review-card {
+            background: white;
+            min-width: 300px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            scroll-snap-align: center;
+        }
+        
+        .stars { color: var(--accent-gold); margin-bottom: 10px; }
+        .reviewer-name { font-weight: 700; margin-top: 10px; color: var(--primary-red); }
+
+        /* --- CONTACT & FOOTER --- */
+        #contact { background-color: white; }
+        
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .contact-details h3 { font-size: 1.5rem; margin-bottom: 20px; }
+        .contact-item { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .contact-item i { width: 40px; height: 40px; background: var(--primary-red); color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; }
+
+        .map-container iframe {
+            width: 100%;
+            height: 300px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        footer {
+            background-color: #111;
+            color: #aaa;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-logo { color: white; font-size: 1.8rem; font-weight: 700; margin-bottom: 20px; display: block; }
+        .footer-links { margin-bottom: 30px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .footer-links a:hover { color: var(--primary-red); }
+        
+        .designer-credit {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            color: var(--accent-gold);
+        }
+
+        /* --- FLOATING BUTTONS --- */
+        .float-btn {
+            position: fixed;
+            bottom: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1001;
+            transition: transform 0.3s;
+        }
+        
+        .float-btn:hover { transform: translateY(-5px); }
+        .float-wa { right: 30px; background-color: #25D366; }
+        .float-call { left: 30px; background-color: #0d6efd; }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal.active { display: flex; }
+        
+        .modal-content {
+            background-color: white;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+            padding: 30px;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #888;
+        }
+        
+        .modal-header {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h3 { color: var(--primary-red); }
+        .selected-item-display { font-weight: 600; color: var(--dark-bg); margin-top: 5px; }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 500; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea { resize: vertical; height: 80px; }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+                text-align: center;
+            }
+            
+            .nav-links.active { display: flex; }
+            .mobile-toggle { display: block; color: var(--dark-bg); margin-right: 15px; }
+            
+            #hero h1 { font-size: 2.5rem; }
+            .hero-buttons { flex-direction: column; gap: 10px; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+            
+            .float-btn { width: 50px; height: 50px; font-size: 24px; bottom: 20px; }
+            .float-wa { right: 20px; }
+            .float-call { left: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Header -->
+    <header>
+        <div class="container nav-container">
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <a href="#" class="logo">
+                <i class="fas fa-pizza-slice"></i>
+                <span>Tha Pizza Point</span>
+            </a>
+
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#hero" onclick="toggleMenu()">Home</a></li>
+                    <li><a href="#menu" onclick="toggleMenu()">Menu</a></li>
+                    <li><a href="#about" onclick="toggleMenu()">About</a></li>
+                    <li><a href="#reviews" onclick="toggleMenu()">Reviews</a></li>
+                    <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="tel:+919044925173" class="icon-btn call-btn"><i class="fas fa-phone-alt"></i></a>
+                <a href="https://wa.me/919044925173" class="icon-btn wa-btn"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Fresh, Hot & Eggless</h1>
+            <p class="hero-tagline">THA PIZZA POINT & CAKE BAKERY</p>
+            
+            <div class="hero-details">
+                <span><i class="fas fa-leaf"></i> 100% Pure Veg</span> |
+                <span><i class="fas fa-clock"></i> 10AM - 10PM</span> |
+                <span><i class="fas fa-truck"></i> Min Order ₹250</span>
+            </div>
+
+            <p style="font-size: 0.9rem; margin-bottom: 20px;">Delivery Charge: ₹6/km</p>
+
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">Order Now</a>
+                <a href="#menu" class="btn btn-outline">View Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights Strip -->
+    <div class="highlights">
+        <div class="container highlight-grid">
+            <div class="highlight-item">
+                <i class="fas fa-shipping-fast"></i>
+                <h4>30 Min Delivery</h4>
+            </div>
+            <div class="highlight-item">
+                <i class="fas fa-seedling"></i>
+                <h4>100% Eggless</h4>
+            </div>
+            <div class="highlight-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <h4>Near Raju Lassi</h4>
+            </div>
+            <div class="highlight-item">
+                <i class="fab fa-whatsapp"></i>
+                <h4>WhatsApp Booking</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Our Menu</h2>
+
+            <!-- Filter Buttons -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterMenu('all')">All</button>
+                <button class="filter-btn" onclick="filterMenu('pizza')">Pizza</button>
+                <button class="filter-btn" onclick="filterMenu('burger')">Burger</button>
+                <button class="filter-btn" onclick="filterMenu('sandwich')">Sandwich</button>
+                <button class="filter-btn" onclick="filterMenu('patties')">Patties</button>
+                <button class="filter-btn" onclick="filterMenu('cake')">Cake</button>
+                <button class="filter-btn" onclick="filterMenu('donut')">Donut</button>
+                <button class="filter-btn" onclick="filterMenu('coffee')">Cold Coffee</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="menu-grid" id="menuGrid">
+                <!-- Pizza Items -->
+                <div class="product-card" data-category="pizza">
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=500&q=60" alt="Margherita Pizza" class="product-img">
+                    <div class="product-info">
+                        <span class="product-category">Pizza</span>
+                        <h3 class="product-name">Margherita Pizza</h3>
+                        <p class="product-desc">Classic cheese pizza with fresh basil and tomato sauce.</p>
+                        <div class="product-footer">
+                            <span class="price">₹149</span>
+                            <button class="order-btn-sm" onclick="openModal('Margherita Pizza', 149)">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="pizza">
+                    <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=500&q=60" alt="Farmhouse Pizza" class="product-img">
+                    <div class="product-info">
+                        <span class="product-category">Pizza</span>
+                        <h3 class="product-name">Farmhouse Pizza</h3>
+                        <p class="product-desc">Loaded with onion, capsicum, tomato & mushroom.</p>
+                        <div class="product-footer">
+                            <span class="price">₹249</span>
+                            <button class="order-btn-sm" onclick="openModal('Farmhouse Pizza', 249)">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Burger Items -->
+                <div class="product-card" data-category="burger">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=60" alt="Veg Burger" class="product-img">
+                    <div class="product-info">
+                        <span class="product-category">Burger</span>
+                        <h3 class="product-name">Crispy Veg Burger</h3>
+                        <p class="product-desc">Golden crispy patty with fresh lettuce and mayo.</p>
+                        <div class="product-footer">
+                            <span class="price">₹89</span>
+                            <button class="order-btn-sm" onclick="openModal('Crispy Veg Burger', 89)">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cake Items -->
+                <div class="product-card" data-category="cake">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=60" alt="Black Forest" class="product-img">
+                    <div class="product-info">
+                        <span class="product-category">Cake</span>
+                        <h3 class="product-name">Black Forest Cake</h3>
+                        <p class="product-desc">Rich chocolate layers with cherries and cream.</p>
+                        <div class="product-footer">
+                            <span class="price">₹450</span>
+                            <button class="order-btn-sm" onclick="openModal('Black Forest Cake', 450)">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sandwich -->
+                <div class="product-card" data-category="sandwich">
+                    <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=500&q=60" alt="Grilled Sandwich" class="product-img">
+                    <div class="product-info">
+                        <span class="product-category">Sandwich</span>
+                        <h3 class="product-name">Veg Grilled Sandwich</h3>
+                        <p class="product-desc">Toasted bread filled with spicy potato mix and cheese.</p>
+                        <div class="product-footer">
+                            <span class="price">₹99</span>
+                            <button class="order-btn-sm" onclick="openModal('Veg Grilled Sandwich', 99)">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patties -->
+                <div class="product-card" data-category="patties">
+                    <img src="https://images.unsplash.com/photo-1619250906660-31656897c271?auto=format&fit=crop&w=500&q=60" alt="Aloo Patties" class="product-img">
+                    <div class="product-info">
+                        <span class="product-category">Patties</span>
+                        <h3 class="product-name">Masala Patties</h3>
+                        <p class="product-desc">Flaky puff pastry filled with spiced potato.</p>
+                        <div class="product-footer">
+                            <span class="price">₹30</span>
+                            <button class="order-btn-sm" onclick="openModal('Masala Patties', 30)">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Donut -->
+                 <div class="product-card" data-category="donut">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=60" alt="Choco Donut" class="product-img">
+                    <div class="product-info">
+                        <span class="product-category">Donut</span>
+                        <h3 class="product-name">Chocolate Donut</h3>
+                        <p class="product-desc">Soft donut glazed with rich dark chocolate.</p>
+                        <div class="product-footer">
+                            <span class="price">₹60</span>
+                            <button class="order-btn-sm" onclick="openModal('Chocolate Donut', 60)">Order</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cold Coffee -->
+                <div class="product-card" data-category="coffee">
+                    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=60" alt="Cold Coffee" class="product-img">
+                    <div class="product-info">
+                        <span class="product-category">Cold Coffee</span>
+                        <h3 class="product-name">Cold Coffee with Ice Cream</h3>
+                        <p class="product-desc">Refreshing coffee topped with vanilla scoop.</p>
+                        <div class="product-footer">
+                            <span class="price">₹120</span>
+                            <button class="order-btn-sm" onclick="openModal('Cold Coffee w/ Ice Cream', 120)">Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Delivery Info Section -->
+    <section id="delivery-info" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Delivery Information</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>₹250</h3>
+                    <p>Minimum Order</p>
+                    <small>For Home Delivery</small>
+                </div>
+                <div class="info-card">
+                    <h3>₹6</h3>
+                    <p>Delivery Charge</p>
+                    <small>Per Kilometer</small>
+                </div>
+                <div class="info-card">
+                    <h3>10 - 10</h3>
+                    <p>Operating Hours</p>
+                    <small>10:00 AM to 10:00 PM</small>
+                </div>
+                <div class="info-card">
+                    <h3>225124</h3>
+                    <p>Service Pin Code</p>
+                    <small>Haidergarh Area</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <p>Welcome to <strong>Tha Pizza Point & Cake Bakery</strong>. Established with a passion for quality, we are dedicated to serving the freshest, 100% vegetarian delights in Haidergarh. From our hygienic kitchen to your doorstep, we ensure every bite is packed with flavor and love. We use premium ingredients to make our pizzas, cakes, and snacks stand out.</p>
+            <br>
+            <a href="#contact" class="btn btn-outline" style="border-color: var(--accent-gold); color: var(--accent-gold);">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Happy Customers</h2>
+            <div class="review-slider">
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Best pizza in Haidergarh! The crust was perfect and loaded with cheese. Delivery was super fast."</p>
+                    <div class="reviewer-name">- Rahul Verma</div>
+                </div>
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <p>"Ordered a Black Forest cake for my birthday. It was fresh, eggless, and tasted amazing. Highly recommended!"</p>
+                    <div class="reviewer-name">- Priya Singh</div>
+                </div>
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"The veg burger is crispy and delicious. Love the hygiene and packing quality."</p>
+                    <div class="reviewer-name">- Amit Yadav</div>
+                </div>
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Great service via WhatsApp. Very polite staff and tasty food."</p>
+                    <div class="reviewer-name">- Sneha Gupta</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Find Us</h2>
+            <div class="contact-wrapper">
+                <div class="contact-details">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Address:</strong>
+                            <p>Haidergarh Bada Chauraha, Near Raju Lassi, Barabanki, UP - 225124</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <strong>Phone:</strong>
+                            <p><a href="tel:+919044925173">+91 9044925173</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <strong>WhatsApp:</strong>
+                            <p><a href="https://wa.me/919044925173">+91 9044925173</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-facebook-f"></i>
+                        <div>
+                            <strong>Facebook:</strong>
+                            <p><a href="#">Tha Pizza Point</a></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <!-- Embedded Google Map -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3566.273766782559!2d81.234!3d26.6!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDM2JzAwLjAiTiA4McKwMTQnMDYuMCJF!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <a href="#" class="footer-logo">Tha Pizza Point</a>
+            <div class="footer-links">
+                <a href="#hero">Home</a>
+                <a href="#menu">Menu</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p>Open Daily: 10:00 AM - 10:00 PM</p>
+            <div class="designer-credit">
+                Designed & Created by SHRISHANT YADAV
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <a href="tel:+919044925173" class="float-btn float-call">
+        <i class="fas fa-phone-alt"></i>
+    </a>
+    <a href="https://wa.me/919044925173" class="float-btn float-wa">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Order Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <h3>Place Your Order</h3>
+                <div class="selected-item-display" id="modalItemName"></div>
+                <div class="selected-item-display" id="modalItemPrice" style="color: var(--primary-red);"></div>
+            </div>
+            
+            <form id="orderForm" onsubmit="submitOrder(event)">
+                <input type="hidden" id="hiddenItemName">
+                <input type="hidden" id="hiddenItemPrice">
+
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="custName" required placeholder="Enter your name">
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="custPhone" required placeholder="Enter 10-digit number" pattern="[0-9]{10}">
+                </div>
+                
+                <div class="form-group">
+                    <label>Full Address *</label>
+                    <textarea id="custAddress" required placeholder="House No, Landmark, Area..."></textarea>
+                </div>
+
+                <div class="form-group" style="display: flex; gap: 10px;">
+                    <div style="flex: 1;">
+                        <label>Quantity</label>
+                        <input type="number" id="custQty" value="1" min="1" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Extra Notes (Optional)</label>
+                    <input type="text" id="custNotes" placeholder="E.g., Spicy, No Onion...">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: 5px;">Confirm Order on WhatsApp <i class="fab fa-whatsapp"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // --- Mobile Menu Toggle ---
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('active');
+        }
+
+        // --- Menu Filtering ---
+        function filterMenu(category) {
+            // Update active button state
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.innerText.toLowerCase().includes(category) || 
+                   (category === 'all' && btn.innerText === 'All') ||
+                   (category === 'coffee' && btn.innerText.includes('Coffee'))) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Filter logic
+            const items = document.querySelectorAll('.product-card');
+            items.forEach(item => {
+                const itemCategory = item.getAttribute('data-category');
+                
+                if (category === 'all' || itemCategory === category) {
+                    item.style.display = 'block';
+                    item.style.animation = 'fadeIn 0.5s ease-in-out';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // --- Modal Functions ---
+        const modal = document.getElementById('orderModal');
+
+        function openModal(itemName, itemPrice) {
+            document.getElementById('modalItemName').innerText = itemName;
+            document.getElementById('modalItemPrice').innerText = '₹' + itemPrice;
+            document.getElementById('hiddenItemName').value = itemName;
+            document.getElementById('hiddenItemPrice').value = itemPrice;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        // Close modal if clicked outside
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // --- Order Submission (WhatsApp) ---
+        function submitOrder(e) {
+            e.preventDefault();
+
+            // Get form values
+            const item = document.getElementById('hiddenItemName').value;
+            const price = document.getElementById('hiddenItemPrice').value;
+            const name = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            const address = document.getElementById('custAddress').value;
+            const qty = document.getElementById('custQty').value;
+            const notes = document.getElementById('custNotes').value;
+
+            // Calculate total (simple logic, no distance calc)
+            const total = parseInt(price) * parseInt(qty);
+
+            // Construct Message
+            let message = `*NEW ORDER ALERT* %0a`;
+            message += `---------------------------%0a`;
+            message += `*Item:* ${item} %0a`;
+            message += `*Price:* ₹${price} %0a`;
+            message += `*Quantity:* ${qty} %0a`;
+            message += `*Total Item Cost:* ₹${total} (Plus Delivery) %0a`;
+            message += `---------------------------%0a`;
+            message += `*Customer:* ${name} %0a`;
+            message += `*Phone:* ${phone} %0a`;
+            message += `*Address:* ${address} %0a`;
+            
+            if(notes) {
+                message += `*Notes:* ${notes} %0a`;
+            }
+            
+            message += `---------------------------%0a`;
+            message += `Please confirm order delivery time.`;
+
+            // WhatsApp URL
+            const whatsappNumber = "919044925173";
+            const url = `https://wa.me/${whatsappNumber}?text=${message}`;
+
+            // Open WhatsApp
+            window.open(url, '_blank');
+            
+            // Close modal and reset
+            closeModal();
+            document.getElementById('orderForm').reset();
+        }
+    </script>
+</body>
+</html>
